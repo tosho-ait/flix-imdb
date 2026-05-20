@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Flix IMDb",
+  "version": "0.1.0",
+  "description": "Overlay IMDb ratings and links on streaming service title cards (Netflix, more coming).",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://www.netflix.com/*",
+    "https://*.disneyplus.com/*",
+    "https://v3.sg.media-imdb.com/*",
+    "https://v3-cinemeta.strem.io/*"
+  ],
+  "background": {
+    "service_worker": "src/background.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://www.netflix.com/*", "https://*.disneyplus.com/*"],
+      "js": ["src/content.js"],
+      "css": ["src/styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_title": "Flix IMDb"
+  }
+}
